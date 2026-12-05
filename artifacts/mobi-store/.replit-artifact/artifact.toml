@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "MOBI STORE"
+description = "A mobile-first Kigali streetwear storefront for browsing the collection, placing WhatsApp-assisted orders, and managing products through a protected admin area."
+version = "1.0.0"
+id = "artifacts/mobi-store"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25221
+
+[services.development]
+run = "pnpm --filter @workspace/mobi-store run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/mobi-store", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/mobi-store/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25221"
+BASE_PATH = "/"
